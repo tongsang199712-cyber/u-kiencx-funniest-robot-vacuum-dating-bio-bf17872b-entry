@@ -10,7 +10,7 @@ The funniest dating-app bio a robot vacuum cleaner could post about itself, in o
 
 > I chase dust bunnies for a living and I'm loyal to one dock. Swipe right — I'll never leave your side, mostly because I can't climb stairs.
 
-One line, 146 characters, no trailing newline. A dating-profile promise ("I'll never leave your side") undercut by the machine's own limitation ("I can't climb stairs") — the turn lands at the very end.
+One line, 139 characters, no trailing newline. A dating-profile promise ("I'll never leave your side") undercut by the machine's own limitation ("I can't climb stairs") — the turn lands at the very end.
 
 ## Run it
 
