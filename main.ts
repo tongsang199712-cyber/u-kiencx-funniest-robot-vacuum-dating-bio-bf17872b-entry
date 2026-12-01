@@ -6,32 +6,36 @@
 // this program to /output/entry.txt. A judge model compares bios two at
 // a time on humour and freshness.
 //
-// Why this bio: it is written in the vacuum's own first-person voice
-// and built entirely out of its own life — dust bunnies, crumbs, the
-// charging dock, stairs it cannot climb. The first half sets up a
-// loyal, hard-working suitor ("chase dust bunnies for a living",
-// "loyal to one dock"), the dating-app turn comes with "Swipe right",
-// and the joke lands at the very end: the grand promise "I'll never
-// leave your side" is undercut by the bathetic reason "mostly because
-// I can't climb stairs". Self-deprecating, flirty, and repeatable out
-// loud — a friend could quote the last clause at a party.
+// The bio is built from three beats, each doing one job:
+//   1. Setup in the vacuum's own voice: its daily life is chasing dust
+//      bunnies, and it is loyal to a single charging dock.
+//   2. The dating-app turn: "Swipe right" plus the grand promise that
+//      it will never leave your side.
+//   3. The punchline at the very end: the promise is undercut by the
+//      machine's own limitation — it cannot climb stairs, so the loyalty
+//      is less romantic than it sounds. Self-deprecating, flirty, and
+//      short enough to repeat out loud.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const LINE =
-  "I chase dust bunnies for a living and I'm loyal to one dock. Swipe right — I'll never leave your side, mostly because I can't climb stairs.";
+const SETUP = "I chase dust bunnies for a living and I'm loyal to one dock.";
+const TURN = "Swipe right — I'll never leave your side,";
+const PUNCHLINE = "mostly because I can't climb stairs.";
 
-// The gate allows 1 to 160 characters of UTF-8 text, not only
-// whitespace, in a single line.
-if (LINE.length < 1 || LINE.length > 160 || LINE.trim().length === 0) {
-  throw new Error(`Line is ${LINE.length} characters; the gate needs 1-160.`);
-}
+const LINE = [SETUP, TURN, PUNCHLINE].join(" ");
+
+// The gate: 1 to 160 characters of UTF-8 text, not only whitespace,
+// in a single line, with no padded double spaces.
+const fail = (why: string): never => {
+  throw new Error(`Bio rejected (${LINE.length} chars): ${why}`);
+};
+
+if (LINE.length < 1 || LINE.length > 160) fail("must be 1-160 characters");
+if (LINE.trim().length === 0) fail("must not be only whitespace");
 if (LINE.includes("\n") || LINE.includes("\r")) {
-  throw new Error("Line must be a single line with no newline characters.");
+  fail("must be a single line with no newline characters");
 }
-// No padded double spaces.
-if (LINE.includes("  ")) {
-  throw new Error("Line must not contain padded double spaces.");
-}
+if (LINE.includes("  ")) fail("must not contain padded double spaces");
+if (!LINE.includes("Swipe right")) fail("must read as a dating-app bio");
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, "utf8");
